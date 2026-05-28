@@ -1,0 +1,52 @@
+problem: klasyfikacja wieloklasowa obrazow sportow na podstawie nazwy sportu
+liczba rekordow w csv: 11524
+liczba klas: 22
+liczba istniejacych plikow: 11524
+liczba brakujacych plikow: 0
+
+liczba obrazow na klase:
+  badminton: 741
+  baseball: 602
+  basketball: 402
+  boxing: 580
+  chess: 383
+  cricket: 515
+  fencing: 511
+  football: 632
+  formula1: 553
+  gymnastics: 570
+  hockey: 461
+  ice_hockey: 546
+  kabaddi: 376
+  motogp: 548
+  shooting: 427
+  swimming: 511
+  table_tennis: 561
+  tennis: 591
+  volleyball: 563
+  weight_lifting: 450
+  wrestling: 473
+  wwe: 528
+
+rozszerzenia plikow:
+  .bmp: 2
+  .gif: 36
+  .jpeg: 435
+  .jpg: 10565
+  .png: 486
+
+rozmiary:
+  szerokosc: 220.00 - 500.00 (srednia: 473.05)
+  wysokosc: 117.00 - 500.00 (srednia: 323.39)
+
+proporcje (szerokosc/wysokosc):
+  0.60 - 4.27 (srednia: 1.54)
+
+liczba kanalow:
+  1: 3
+  3: 497
+
+rgb vs grayscale:
+  rgb: 497
+  grayscale: 0
+  inne: 3
