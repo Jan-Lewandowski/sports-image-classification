@@ -1,0 +1,22 @@
+{
+  "eval_accuracy": 0.7910879629629629,
+  "eval_macro_f1": 0.790061253215707,
+  "epochs_trained": 7,
+  "best_epoch": 4,
+  "best_valid_loss": 0.7570092760854297,
+  "best_valid_accuracy": 0.7910879629629629,
+  "best_valid_macro_f1": 0.790061253215707,
+  "train_accuracy_at_best": 0.9149516488966031,
+  "train_macro_f1_at_best": 0.9156981473787892,
+  "accuracy_gap": 0.12386368593364017,
+  "parameters": 1540406,
+  "training_time_seconds": 195.54302380001172,
+  "prediction_time_seconds": 3.9199361000064528,
+  "experiment": "20260609_193107_675649_mobilenet_v3",
+  "model": "mobilenet_v3",
+  "preprocessing": "before",
+  "evaluation_split": "valid",
+  "image_size": 224,
+  "pretrained": true,
+  "output_dir": "outputs\\before_preprocessing\\20260609_193107_675649_mobilenet_v3"
+}

@@ -1,0 +1,15 @@
+{
+  "eval_accuracy": 0.21875,
+  "eval_macro_f1": 0.19789853872005916,
+  "epochs_trained": 0,
+  "parameters": 0,
+  "training_time_seconds": 0.027713000003132038,
+  "prediction_time_seconds": 2.951451899993117,
+  "experiment": "20260609_195635_575611_knn",
+  "model": "knn",
+  "preprocessing": "before",
+  "evaluation_split": "valid",
+  "image_size": 64,
+  "pretrained": true,
+  "output_dir": "outputs\\before_preprocessing\\20260609_195635_575611_knn"
+}

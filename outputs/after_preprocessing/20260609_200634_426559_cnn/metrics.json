@@ -1,0 +1,22 @@
+{
+  "eval_accuracy": 0.5150462962962963,
+  "eval_macro_f1": 0.49415122200819733,
+  "epochs_trained": 15,
+  "best_epoch": 15,
+  "best_valid_loss": 1.6155980229377747,
+  "best_valid_accuracy": 0.5150462962962963,
+  "best_valid_macro_f1": 0.49415122200819733,
+  "train_accuracy_at_best": 0.4915695512025787,
+  "train_macro_f1_at_best": 0.47366829013869755,
+  "accuracy_gap": -0.023476745093717555,
+  "parameters": 96534,
+  "training_time_seconds": 239.60153519999585,
+  "prediction_time_seconds": 2.370599799993215,
+  "experiment": "20260609_200634_426559_cnn",
+  "model": "cnn",
+  "preprocessing": "after",
+  "evaluation_split": "valid",
+  "image_size": 64,
+  "pretrained": true,
+  "output_dir": "outputs\\after_preprocessing\\20260609_200634_426559_cnn"
+}

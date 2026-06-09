@@ -1,0 +1,22 @@
+{
+  "eval_accuracy": 0.6990740740740741,
+  "eval_macro_f1": 0.698055507188243,
+  "epochs_trained": 6,
+  "best_epoch": 3,
+  "best_valid_loss": 1.0205859751613051,
+  "best_valid_accuracy": 0.6990740740740741,
+  "best_valid_macro_f1": 0.698055507188243,
+  "train_accuracy_at_best": 0.7423754029258617,
+  "train_macro_f1_at_best": 0.7411573979872693,
+  "accuracy_gap": 0.04330132885178761,
+  "parameters": 11187798,
+  "training_time_seconds": 172.7979103000107,
+  "prediction_time_seconds": 4.199246700009098,
+  "experiment": "20260609_194832_012375_resnet18",
+  "model": "resnet18",
+  "preprocessing": "after",
+  "evaluation_split": "valid",
+  "image_size": 224,
+  "pretrained": true,
+  "output_dir": "outputs\\after_preprocessing\\20260609_194832_012375_resnet18"
+}
