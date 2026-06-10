@@ -12,6 +12,11 @@ Problem jest klasyfikacją wieloklasową obejmującą 22 klasy. Podstawowymi met
 
 Dataset znajduje się w katalogu `data`, a jego manifest w `data/cleaned.csv`. Manifest zawiera względną ścieżkę obrazu oraz odpowiadającą mu etykietę.
 
+Wykorzystane obrazy pochodzą ze zbioru
+[Sports Image Dataset](https://www.kaggle.com/datasets/sovitrath/sports-image-dataset)
+udostępnionego w serwisie Kaggle. Zbiór zawiera fotografie przedstawiające
+różne dyscypliny sportowe wraz z przypisanymi etykietami klas.
+
 Analiza danych wykazała:
 
 - 11 524 rekordy i 11 524 istniejące pliki;

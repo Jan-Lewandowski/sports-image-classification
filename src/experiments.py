@@ -296,7 +296,7 @@ def parse_args():
         action=argparse.BooleanOptionalAction,
         default=True,
     )
-    parser.add_argument("--device", default="cuda")
+    parser.add_argument("--device", default="cpu")
     return parser.parse_args()
 
 
