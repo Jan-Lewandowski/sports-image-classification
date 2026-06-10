@@ -1,0 +1,30 @@
+{
+  "eval_accuracy": 0.8321759259259259,
+  "eval_macro_f1": 0.8308325634984081,
+  "epochs_trained": 19,
+  "best_epoch": 12,
+  "best_valid_loss": 0.6522800003488859,
+  "best_valid_accuracy": 0.8321759259259259,
+  "best_valid_macro_f1": 0.8308325634984081,
+  "train_accuracy_at_best": 0.9614430944706174,
+  "train_macro_f1_at_best": 0.9612887364825948,
+  "accuracy_gap": 0.12926716854469145,
+  "parameters": 1540406,
+  "training_time_seconds": 2093.3254747,
+  "prediction_time_seconds": 8.312126499999977,
+  "training_config": {
+    "epochs": 30,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.001,
+    "patience": 7,
+    "scheduler_patience": null,
+    "scheduler_factor": 0.5
+  },
+  "experiment": "20260610_094723_042337_mobilenet_v3",
+  "model": "mobilenet_v3",
+  "preprocessing": "after",
+  "evaluation_split": "valid",
+  "image_size": 224,
+  "pretrained": true,
+  "output_dir": "outputs\\after_preprocessing\\20260610_094723_042337_mobilenet_v3"
+}

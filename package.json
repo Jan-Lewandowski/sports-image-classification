@@ -1,0 +1,16 @@
+{
+  "name": "sports-image-classification",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n BACKEND,FRONTEND -c green,blue \"python -m backend.app\" \"npm --prefix frontend run dev\"",
+    "backend": "python -m backend.app",
+    "frontend": "npm --prefix frontend run dev",
+    "prepare:knn": "python -m backend.prepare_knn",
+    "test:backend": "python -m pytest backend/tests -q",
+    "build:frontend": "npm --prefix frontend run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

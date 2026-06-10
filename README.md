@@ -4,7 +4,7 @@
 
 Celem projektu było zbadanie skuteczności różnych metod klasyfikacji obrazów przedstawiających dyscypliny sportowe. Zadanie zostało potraktowane jako proces badawczy: kolejne modele i modyfikacje wynikały z rezultatów wcześniejszych eksperymentów, a nie stanowiły wyłącznie niezależnych implementacji.
 
-Prace rozpoczęto od analizy danych i prostego klasyfikatora kNN. Następnie zaimplementowano MLP, modele konwolucyjne oraz modele korzystające z transfer learningu. Równolegle sprawdzono wpływ preprocessingu i augmentacji. Ostatecznie najlepszy model został wybrany na podstawie zbioru walidacyjnego i jednokrotnie oceniony na nieużywanym wcześniej zbiorze testowym.
+Prace rozpoczęto od analizy danych i prostego klasyfikatora kNN. Następnie zaimplementowano MLP, modele konwolucyjne oraz modele korzystające z transfer learningu. Równolegle sprawdzono wpływ preprocessingu i augmentacji. Najlepszy model został wybrany na podstawie zbioru walidacyjnego, a następnie dopracowany i porównawczo oceniony na zbiorze testowym.
 
 Problem jest klasyfikacją wieloklasową obejmującą 22 klasy. Podstawowymi metrykami porównawczymi są accuracy oraz macro-F1. Macro-F1 ma szczególne znaczenie, ponieważ nadaje każdej klasie taką samą wagę niezależnie od jej liczebności.
 
@@ -204,8 +204,8 @@ Najlepszy wynik ResNet18 uzyskano bez preprocessingu:
 
 Najlepszy wynik MobileNetV3 uzyskano po preprocessingu:
 
-- accuracy: 82,29%;
-- macro-F1: 82,39%.
+- accuracy: 83,22%;
+- macro-F1: 83,08%.
 
 Transfer learning przyniósł największy wzrost jakości w całym projekcie.
 
@@ -215,7 +215,7 @@ Wszystkie poniższe wyniki, poza wyraźnie oznaczoną końcową oceną testową,
 
 | Model | Wariant danych | Accuracy | Macro-F1 | Najlepsza epoka | Parametry | Czas treningu |
 |---|---|---:|---:|---:|---:|---:|
-| MobileNetV3 | po preprocessingu | **82,29%** | **82,39%** | 11 | 1 540 406 | 465,60 s |
+| MobileNetV3 | po preprocessingu | **83,22%** | **83,08%** | 12 | 1 540 406 | 2093,33 s |
 | MobileNetV3 | bez preprocessingu | 79,11% | 79,01% | 4 | 1 540 406 | 195,54 s |
 | ResNet18 | bez preprocessingu | 70,95% | 70,72% | 9 | 11 187 798 | 309,36 s |
 | ResNet18 | po preprocessingu | 69,91% | 69,81% | 3 | 11 187 798 | 172,80 s |
@@ -251,7 +251,7 @@ Katalog `outputs/after_preprocessing` zawiera rezultaty modeli uczonych z augmen
 
 | Model | Accuracy | Macro-F1 | Krzywe uczenia | Macierz pomyłek | Metryki |
 |---|---:|---:|---|---|---|
-| MobileNetV3 | **82,29%** | **82,39%** | [wykres](outputs/after_preprocessing/20260609_193428_034358_mobilenet_v3/learning_curves.png) | [macierz](outputs/after_preprocessing/20260609_193428_034358_mobilenet_v3/confusion_matrix.png) | [JSON](outputs/after_preprocessing/20260609_193428_034358_mobilenet_v3/metrics.json) |
+| MobileNetV3 | **83,22%** | **83,08%** | [wykres](outputs/after_preprocessing/20260610_094723_042337_mobilenet_v3/learning_curves.png) | [macierz](outputs/after_preprocessing/20260610_094723_042337_mobilenet_v3/confusion_matrix.png) | [JSON](outputs/after_preprocessing/20260610_094723_042337_mobilenet_v3/metrics.json) |
 | ResNet18 | 69,91% | 69,81% | [wykres](outputs/after_preprocessing/20260609_194832_012375_resnet18/learning_curves.png) | [macierz](outputs/after_preprocessing/20260609_194832_012375_resnet18/confusion_matrix.png) | [JSON](outputs/after_preprocessing/20260609_194832_012375_resnet18/metrics.json) |
 | prosty CNN | 51,50% | 49,42% | [wykres](outputs/after_preprocessing/20260609_200634_426559_cnn/learning_curves.png) | [macierz](outputs/after_preprocessing/20260609_200634_426559_cnn/confusion_matrix.png) | [JSON](outputs/after_preprocessing/20260609_200634_426559_cnn/metrics.json) |
 | rozbudowany CNN | 48,90% | 46,13% | [wykres](outputs/after_preprocessing/20260609_201707_041947_advanced_cnn/learning_curves.png) | [macierz](outputs/after_preprocessing/20260609_201707_041947_advanced_cnn/confusion_matrix.png) | [JSON](outputs/after_preprocessing/20260609_201707_041947_advanced_cnn/metrics.json) |
@@ -264,14 +264,14 @@ Po preprocessingu najlepszy wynik ponownie osiągnął MobileNetV3. Prosty CNN p
 
 | Model | Zmiana accuracy | Zmiana macro-F1 |
 |---|---:|---:|
-| MobileNetV3 | **+3,18 p.p.** | **+3,38 p.p.** |
+| MobileNetV3 | **+4,11 p.p.** | **+4,08 p.p.** |
 | ResNet18 | -1,04 p.p. | -0,92 p.p. |
 | prosty CNN | **+3,70 p.p.** | **+5,69 p.p.** |
 | rozbudowany CNN | -0,58 p.p. | -1,03 p.p. |
 | MLP | -3,47 p.p. | -7,93 p.p. |
 | kNN | -2,60 p.p. | -2,57 p.p. |
 
-Preprocessing nie poprawił każdego modelu. Największą korzyść odniósł prosty CNN, którego macro-F1 wzrosło o 5,69 punktu procentowego. MobileNetV3 poprawił macro-F1 o 3,38 punktu procentowego i osiągnął najlepszy wynik całego badania.
+Preprocessing nie poprawił każdego modelu. Największą korzyść odniósł prosty CNN, którego macro-F1 wzrosło o 5,69 punktu procentowego. Dopracowany MobileNetV3 po preprocessingu osiągnął wynik wyższy o 4,08 punktu procentowego macro-F1 względem wcześniejszego wariantu bez preprocessingu. Różnica ta obejmuje łącznie wpływ preprocessingu oraz zmienionych parametrów treningu.
 
 Dla kNN i MLP losowe modyfikacje obrazów utrudniły porównywanie spłaszczonych pikseli. Modele te nie posiadają mechanizmów zapewniających odporność na przesunięcia, obroty lub przycięcia.
 
@@ -279,11 +279,57 @@ W przypadku ResNet18 preprocessing nie poprawił końcowej jakości, ale zmniejs
 
 ## 8. Wybór najlepszego modelu
 
-MobileNetV3 po preprocessingu został wybrany jako najlepszy model na podstawie walidacyjnego macro-F1 wynoszącego 82,39%. Wynik był wyższy od najlepszego ResNet18 o 11,67 punktu procentowego macro-F1 oraz od najlepszego prostego CNN o 32,97 punktu procentowego.
+Aktualnie najlepiej wytrenowanym modelem w projekcie jest MobileNetV3 Small
+z eksperymentu `20260610_094723_042337_mobilenet_v3`. Jego checkpoint został
+zapisany w pliku:
 
-![Krzywe uczenia MobileNetV3 po preprocessingu](outputs/after_preprocessing/20260609_193428_034358_mobilenet_v3/learning_curves.png)
+`outputs/after_preprocessing/20260610_094723_042337_mobilenet_v3/model.pt`
 
-Najlepszy checkpoint pochodzi z 11. epoki. W tej epoce accuracy treningowe wynosiło 93,62%, a walidacyjne 82,29%. Różnica 11,32 punktu procentowego wskazuje na częściowe przeuczenie, jednak wynik walidacyjny pozostał zdecydowanie najlepszy.
+Model wykorzystuje wejście RGB o rozmiarze 224x224 oraz wagi początkowe
+wyuczone na zbiorze ImageNet. Podczas treningu wszystkie warstwy modelu
+uczestniczyły w aktualizacji wag. Dla danych treningowych zastosowano losowe
+kadrowanie, odbicie poziome, obrót oraz normalizację. Walidacja korzystała
+wyłącznie ze skalowania i normalizacji.
+
+| Element konfiguracji | Wartość |
+|---|---:|
+| maksymalna liczba epok | 30 |
+| wykonane epoki | 19 |
+| najlepsza epoka | 12 |
+| learning rate | 0,0003 |
+| dropout | 0,4 |
+| weight decay | 0,001 |
+| early stopping patience | 7 |
+| rozmiar wejścia | 224x224 |
+| liczba trenowanych parametrów | 1 540 406 |
+| czas treningu | 2093,33 s |
+
+| Zbiór | Accuracy | Macro-F1 |
+|---|---:|---:|
+| treningowy w najlepszej epoce | 96,14% | 96,13% |
+| walidacyjny | **83,22%** | **83,08%** |
+| testowy, ocena porównawcza | **84,90%** | **84,72%** |
+
+Różnica pomiędzy accuracy treningowym i walidacyjnym w najlepszej epoce
+wyniosła 12,93 punktu procentowego. Wskazuje to na częściowe przeuczenie,
+jednak model nadal uzyskał najwyższy wynik walidacyjny spośród wszystkich
+badanych architektur. Ten sam checkpoint został wykorzystany do końcowej
+oceny zapisanej w katalogu `outputs/final_test/mobilenet_v3_after`.
+
+Powiązane artefakty eksperymentu:
+
+- [checkpoint modelu](outputs/after_preprocessing/20260610_094723_042337_mobilenet_v3/model.pt);
+- [metryki walidacyjne](outputs/after_preprocessing/20260610_094723_042337_mobilenet_v3/metrics.json);
+- [krzywe uczenia](outputs/after_preprocessing/20260610_094723_042337_mobilenet_v3/learning_curves.png);
+- [walidacyjna macierz pomyłek](outputs/after_preprocessing/20260610_094723_042337_mobilenet_v3/confusion_matrix.png);
+- [metryki testowe](outputs/final_test/mobilenet_v3_after/metrics.json);
+- [testowa macierz pomyłek](outputs/final_test/mobilenet_v3_after/confusion_matrix.png).
+
+MobileNetV3 po preprocessingu został wybrany jako najlepszy model, a następnie dopracowany przez zmniejszenie learning rate do `0.0003`, zwiększenie dropout do `0.4`, zwiększenie weight decay do `0.001` oraz wydłużenie maksymalnego treningu do 30 epok z early stoppingiem. Dopracowany model osiągnął walidacyjne macro-F1 wynoszące 83,08%. Wynik był wyższy od najlepszego ResNet18 o 12,36 punktu procentowego macro-F1 oraz od najlepszego prostego CNN o 33,67 punktu procentowego.
+
+![Krzywe uczenia MobileNetV3 po preprocessingu](outputs/after_preprocessing/20260610_094723_042337_mobilenet_v3/learning_curves.png)
+
+Najlepszy checkpoint pochodzi z 12. epoki. W tej epoce accuracy treningowe wynosiło 96,14%, a walidacyjne 83,22%. Różnica 12,93 punktu procentowego wskazuje na częściowe przeuczenie, jednak wynik walidacyjny pozostał zdecydowanie najlepszy.
 
 MobileNetV3 poradził sobie najlepiej z kilku powodów:
 
@@ -297,14 +343,14 @@ MobileNetV3 uzyskał lepszy wynik niż znacznie większy ResNet18, posiadający 
 
 ## 9. Końcowa ocena na zbiorze testowym
 
-Po zakończeniu porównywania konfiguracji wybrany checkpoint MobileNetV3 został jednokrotnie oceniony na zbiorze testowym. Model nie był dalej dostrajany na podstawie wyniku testowego.
+Pierwsza wersja MobileNetV3 została wcześniej oceniona na zbiorze testowym. Po dalszym strojeniu na zbiorze walidacyjnym dopracowany checkpoint został oceniony na tym samym zbiorze testowym w celu porównania. Z tego powodu nowy wynik testowy należy traktować jako wynik porównawczy, a nie całkowicie niezależną ocenę.
 
 | Zbiór | Liczba obrazów | Accuracy | Macro-F1 |
 |---|---:|---:|---:|
-| walidacyjny | 1728 | 82,29% | 82,39% |
-| testowy | 1729 | **82,76%** | **82,90%** |
+| walidacyjny | 1728 | 83,22% | 83,08% |
+| testowy | 1729 | **84,90%** | **84,72%** |
 
-Model poprawnie sklasyfikował 1431 z 1729 obrazów testowych. Wynik testowy jest wyższy od walidacyjnego o 0,47 punktu procentowego accuracy i 0,51 punktu procentowego macro-F1. Niewielka różnica między wynikami potwierdza, że model zachował zdolność generalizacji na nieużywanych wcześniej danych.
+Model poprawnie sklasyfikował 1468 z 1729 obrazów testowych. Wynik testowy jest wyższy od walidacyjnego o 1,69 punktu procentowego accuracy i 1,64 punktu procentowego macro-F1. W porównaniu z poprzednim MobileNetV3 nowy model poprawił test accuracy o 2,14 punktu procentowego, a test macro-F1 o 1,82 punktu procentowego.
 
 ![Końcowa macierz pomyłek MobileNetV3](outputs/final_test/mobilenet_v3_after/confusion_matrix.png)
 
@@ -312,21 +358,21 @@ Najlepsze klasy według F1:
 
 | Klasa | F1 |
 |---|---:|
-| swimming | 97,47% |
-| ice_hockey | 92,12% |
-| volleyball | 89,17% |
-| basketball | 88,70% |
-| baseball | 86,59% |
+| swimming | 94,94% |
+| motogp | 94,27% |
+| ice_hockey | 92,68% |
+| formula1 | 90,06% |
+| cricket | 89,17% |
 
 Najtrudniejsze klasy według F1:
 
 | Klasa | F1 |
 |---|---:|
-| fencing | 75,68% |
-| cricket | 75,76% |
-| weight_lifting | 76,26% |
-| tennis | 76,53% |
-| shooting | 77,59% |
+| shooting | 73,97% |
+| weight_lifting | 78,13% |
+| fencing | 79,17% |
+| gymnastics | 79,56% |
+| chess | 80,99% |
 
 ## 10. Analiza błędnych klasyfikacji
 
@@ -334,33 +380,33 @@ Najczęstsze kierunki pomyłek MobileNetV3 na zbiorze testowym:
 
 | Prawdziwa klasa | Przewidziana klasa | Liczba pomyłek |
 |---|---|---:|
-| football | cricket | 15 |
-| badminton | tennis | 12 |
-| boxing | wwe | 8 |
-| motogp | formula1 | 7 |
-| shooting | cricket | 6 |
+| table_tennis | gymnastics | 6 |
+| wrestling | volleyball | 6 |
+| baseball | shooting | 5 |
+| fencing | volleyball | 5 |
+| fencing | weight_lifting | 4 |
 
 ### Football klasyfikowany jako cricket
 
-![Football sklasyfikowany jako cricket](data/football/00000737.jpg)
+![Football sklasyfikowany jako cricket](data/football/00000451.jpg)
 
 Obie dyscypliny często przedstawiają dużą zieloną powierzchnię, grupę zawodników oraz szeroki kadr boiska. Przy niewielkiej widoczności piłki lub charakterystycznego sprzętu model może oprzeć decyzję głównie na tle i rozmieszczeniu postaci.
 
 ### Badminton klasyfikowany jako tennis
 
-![Badminton sklasyfikowany jako tennis](data/badminton/00000397.jpg)
+![Badminton sklasyfikowany jako tennis](data/badminton/00000306.jpg)
 
 Obie klasy zawierają rakietę, siatkę oraz podobną pozycję zawodnika podczas uderzenia. Jeżeli lotka jest mała lub niewidoczna, dominujące cechy obrazu mogą bardziej przypominać tenis.
 
 ### Boxing klasyfikowany jako WWE
 
-![Boxing sklasyfikowany jako WWE](data/boxing/00000244.jpg)
+![Boxing sklasyfikowany jako WWE](data/boxing/00000670.jpg)
 
 Zdjęcia obu klas często pokazują dwóch zawodników w ringu, liny oraz publiczność. Model może mieć trudność z rozróżnieniem dyscyplin, jeżeli rękawice, ubiór lub charakterystyczny typ chwytu nie są wyraźnie widoczne.
 
 ### MotoGP klasyfikowane jako Formula 1
 
-![MotoGP sklasyfikowane jako Formula 1](data/motogp/00000276.jpg)
+![MotoGP sklasyfikowane jako Formula 1](data/motogp/00000093.jpg)
 
 Obie klasy wykorzystują tor wyścigowy, asfalt, bariery i dynamiczne kadry. Przy małym lub rozmytym pojeździe tło może mieć większy wpływ na predykcję niż jego dokładny typ.
 
@@ -370,7 +416,7 @@ Analiza błędów pokazuje, że model nie opiera decyzji wyłącznie na nazwie g
 
 Projekt pokazał stopniową poprawę jakości klasyfikacji wraz ze zmianą sposobu reprezentowania obrazów. kNN zapewnił prosty baseline, ale nie wykorzystywał struktury przestrzennej. MLP nauczył się bardziej złożonych zależności, jednak spłaszczenie obrazu nadal ograniczało jego możliwości. Prosty CNN przyniósł znaczną poprawę dzięki uczeniu lokalnych cech, natomiast samo zwiększenie złożoności CNN nie zagwarantowało lepszego wyniku.
 
-Największą poprawę zapewnił transfer learning. MobileNetV3 po preprocessingu osiągnął 82,29% accuracy i 82,39% macro-F1 na zbiorze walidacyjnym. Końcowa ocena na zbiorze testowym dała 82,76% accuracy oraz 82,90% macro-F1, potwierdzając zdolność modelu do generalizacji.
+Największą poprawę zapewnił transfer learning. Dopracowany MobileNetV3 po preprocessingu osiągnął 83,22% accuracy i 83,08% macro-F1 na zbiorze walidacyjnym. Ocena porównawcza na zbiorze testowym dała 84,90% accuracy oraz 84,72% macro-F1.
 
 Preprocessing okazał się szczególnie przydatny dla prostego CNN i MobileNetV3, ale nie poprawił wszystkich modeli. Wynik ten pokazuje, że sposób przygotowania danych należy oceniać w połączeniu z konkretną architekturą.
 

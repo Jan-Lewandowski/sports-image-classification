@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: #17221f;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(198, 240, 107, 0.22), transparent 26rem),
+    radial-gradient(circle at 88% 25%, rgba(184, 86, 50, 0.12), transparent 24rem),
+    #f3f0e8;
+  font-family: var(--font-manrope), sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.mono {
+  font-family: var(--font-plex-mono), monospace;
+}
+
+.grid-paper {
+  background-image:
+    linear-gradient(rgba(49, 92, 75, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(49, 92, 75, 0.055) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+.metric-card {
+  border: 1px solid rgba(49, 92, 75, 0.18);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 18px 50px rgba(31, 47, 41, 0.08);
+  backdrop-filter: blur(16px);
+}
+
+.bar {
+  animation: grow 550ms ease-out both;
+  transform-origin: left;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

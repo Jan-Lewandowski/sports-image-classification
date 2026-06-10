@@ -3,8 +3,8 @@
   "preprocessing": "after",
   "evaluation_split": "test",
   "test_samples": 1729,
-  "test_accuracy": 0.8276460381723539,
-  "test_macro_f1": 0.8290208057190672,
-  "prediction_time_seconds": 12.579870700006722,
-  "checkpoint": "outputs\\after_preprocessing\\20260609_193428_034358_mobilenet_v3\\model.pt"
+  "test_accuracy": 0.8490456911509543,
+  "test_macro_f1": 0.8472260002439569,
+  "prediction_time_seconds": 9.390496099999837,
+  "checkpoint": "outputs\\after_preprocessing\\20260610_094723_042337_mobilenet_v3\\model.pt"
 }
